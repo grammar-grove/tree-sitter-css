@@ -2965,8 +2965,8 @@
                   {
                     "type": "ALIAS",
                     "content": {
-                      "type": "PATTERN",
-                      "value": "[^\\\\'\\n]+"
+                      "type": "SYMBOL",
+                      "name": "_single_quoted"
                     },
                     "named": true,
                     "value": "string_content"
@@ -2999,8 +2999,8 @@
                   {
                     "type": "ALIAS",
                     "content": {
-                      "type": "PATTERN",
-                      "value": "[^\\\\\"\\n]+"
+                      "type": "SYMBOL",
+                      "name": "_double_quoted"
                     },
                     "named": true,
                     "value": "string_content"
@@ -3019,6 +3019,28 @@
           ]
         }
       ]
+    },
+    "_single_quoted": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "[^\\\\'\\n]+"
+        }
+      }
+    },
+    "_double_quoted": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "[^\\\\\"\\n]+"
+        }
+      }
     },
     "escape_sequence": {
       "type": "TOKEN",
@@ -3253,14 +3275,14 @@
       "type": "IMMEDIATE_TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "\\\\[09]\\/?"
+        "value": "\\\\(0\\/?|9)"
       }
     },
     "unit": {
       "type": "IMMEDIATE_TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "[a-zA-Z%]+(\\\\[09]\\/?)?"
+        "value": "[a-zA-Z%]+(\\\\(0\\/?|9))?"
       }
     },
     "grid_value": {

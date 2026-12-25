@@ -408,9 +408,13 @@ export default grammar({
 
     string_value: ($) =>
       choice(
-        seq("'", repeat(choice(alias(/[^\\'\n]+/, $.string_content), $.escape_sequence)), "'"),
-        seq('"', repeat(choice(alias(/[^\\"\n]+/, $.string_content), $.escape_sequence)), '"'),
+        seq("'", repeat(choice(alias($._single_quoted, $.string_content), $.escape_sequence)), "'"),
+        seq('"', repeat(choice(alias($._double_quoted, $.string_content), $.escape_sequence)), '"'),
       ),
+
+    // Immediate and preferred over the extras, so that `"<!--"` keeps its content.
+    _single_quoted: (_) => token.immediate(prec(1, /[^\\'\n]+/)),
+    _double_quoted: (_) => token.immediate(prec(1, /[^\\"\n]+/)),
 
     escape_sequence: (_) => token(seq("\\", choice(/[0-9a-fA-F]{1,6}\s?/, /[^0-9a-fA-F\n\r]/, /\r?\n/))),
 
@@ -430,10 +434,10 @@ export default grammar({
       ),
 
     // The `\9` and `\0` suffixes that only old Internet Explorer reads.
-    _ie_hack: (_) => token.immediate(/\\[09]\/?/),
+    _ie_hack: (_) => token.immediate(/\\(0\/?|9)/),
 
     // A unit keeps the hack written after it: `1px\9` is a number, not a number and a word.
-    unit: (_) => token.immediate(/[a-zA-Z%]+(\\[09]\/?)?/),
+    unit: (_) => token.immediate(/[a-zA-Z%]+(\\(0\/?|9))?/),
 
     grid_value: ($) => seq("[", $._value, repeat(seq(optional(","), $._value)), "]"),
 
