@@ -46,5 +46,5 @@ pins commits by SHA.
 ## Credits
 
 Derived from [tree-sitter-css](https://github.com/tree-sitter/tree-sitter-css) and
-[grammar-orchard](https://codeberg.org/grammar-orchard/tree-sitter-css-orchard). Authors: Amaan Qureshi, Max Brunsfeld, Antonin Delpeuch, Andrew Dupont, Benny Powers, Jen-Chieh Shen, Michel Lind, Raymond Ha, Ryan Tsao, rockerBOO, wetneb, Calum Smith, Ravi Sankar, Spencer.
+[grammar-orchard](https://codeberg.org/grammar-orchard/tree-sitter-css-orchard). Authors: Amaan Qureshi, Max Brunsfeld, Antonin Delpeuch, Andrew Dupont, Benny Powers, Jen-Chieh Shen, Michel Lind, Raymond Ha, Ryan Tsao, rockerBOO, wetneb, Calum Smith, Ravi Sankar, Spencer, David Michael, James Garbutt.
 This repository starts with fresh history.
