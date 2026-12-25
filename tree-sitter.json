@@ -1,0 +1,33 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "css",
+      "camelcase": "Css",
+      "title": "CSS",
+      "scope": "source.css",
+      "path": ".",
+      "file-types": ["css"],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^css$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Parser for CSS files",
+    "authors": [
+      {
+        "name": "Max Brunsfeld",
+        "email": "maxbrunsfeld@gmail.com"
+      },
+      {
+        "name": "Amaan Qureshi",
+        "email": "contact@amaanq.com"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-css"
+    }
+  }
+}
