@@ -11,7 +11,8 @@
 export default grammar({
   name: "css",
 
-  extras: ($) => [/\s/, $.comment, $.js_comment],
+  // `<!--` and `-->` are ignored in a stylesheet (CSS Syntax, CDO and CDC tokens).
+  extras: ($) => [/\s/, $.comment, $.js_comment, $._cdo_cdc],
 
   externals: ($) => [
     $._descendant_operator,
@@ -38,7 +39,12 @@ export default grammar({
         $.supports_statement,
         $.scope_statement,
         $.at_rule,
+        alias($._worded_at_rule, $.at_rule),
       ),
+
+    // `@theme default inline reference { }`. Only at the top level: in a block, several words are a PostCSS statement.
+    _worded_at_rule: ($) =>
+      seq($.at_keyword, alias($.identifier, $.keyword_query), repeat1(alias($.identifier, $.keyword_query)), $.block),
 
     // Statements
 
@@ -64,7 +70,7 @@ export default grammar({
     keyframes_statement: ($) =>
       seq(
         choice("@keyframes", alias(/@[-a-z]+keyframes/, $.at_keyword)),
-        alias($.identifier, $.keyframes_name),
+        choice(alias($.identifier, $.keyframes_name), alias($.string_value, $.keyframes_name)),
         $.keyframe_block_list,
       ),
 
@@ -116,13 +122,19 @@ export default grammar({
           optional(seq("returns", $._type_value)),
           $.block,
         ),
-        seq($.at_keyword, sep(",", choice($._query, $.string_value)), choice(";", $.block)),
+        seq($.at_keyword, sep(",", $._prelude), choice(";", $.block)),
         seq(
           alias("@custom-variant", $.at_keyword),
           alias($.identifier, $.keyword_query),
           choice(seq("(", $.selectors, ")", ";"), $.block),
         ),
       ),
+
+    // The prelude of an unknown at-rule: `url-prefix()`, `default inline reference`, `not inline("a")`.
+    _prelude: ($) =>
+      choice($._query, $.string_value, $.call_expression, $.url_expression, alias($._negated_call, $.unary_query)),
+
+    _negated_call: ($) => seq("not", $.call_expression),
 
     // A parameter of a `@function`.
     parameter: ($) =>
@@ -153,6 +165,9 @@ export default grammar({
         $.postcss_statement,
         $.at_rule,
       ),
+
+    // The `<!--` and `-->` that once hid a stylesheet from browsers without CSS.
+    _cdo_cdc: (_) => token(prec(1, choice("<!--", "-->"))),
 
     // Selectors
 
@@ -265,7 +280,7 @@ export default grammar({
       ),
 
     // An+B notation for `nth-child`/`nth-last-child`.
-    _nth_functional_notation: (_) => /-?(\d)*n\s*(\+\s*\d+)?/,
+    _nth_functional_notation: (_) => /[+-]?\d*[nN](\s*[+-]\s*\d+)?/,
 
     pseudo_element_arguments: ($) => seq(token.immediate("("), sep(",", choice($._selector, repeat1($._value))), ")"),
 
@@ -282,7 +297,8 @@ export default grammar({
         $._property_name,
         choice(":", $.__declaration_colon),
         // A custom property may have an empty value: `--x: ;`.
-        optional(seq($._value, repeat(seq(optional(","), $._value)), optional($.important))),
+        // A custom property may also hold a block: `--mixin: { a: b; };`.
+        optional(choice(seq($._value, repeat(seq(optional(","), $._value)), optional($.important)), $.block)),
         prec.left(2, seq(";", repeat(";"))),
       ),
 
@@ -292,9 +308,7 @@ export default grammar({
         seq(
           $._property_name,
           choice(":", $.__declaration_colon),
-          $._value,
-          repeat(seq(optional(","), $._value)),
-          optional($.important),
+          choice(seq($._value, repeat(seq(optional(","), $._value)), optional($.important)), $.block),
           repeat(";"),
         ),
       ),
@@ -400,7 +414,7 @@ export default grammar({
 
     escape_sequence: (_) => token(seq("\\", choice(/[0-9a-fA-F]{1,6}\s?/, /[^0-9a-fA-F\n\r]/, /\r?\n/))),
 
-    integer_value: ($) => seq(token(seq(optional(choice("+", "-")), /\d+/)), optional($.unit)),
+    integer_value: ($) => seq(token(seq(optional(choice("+", "-")), /\d+/)), optional($.unit), optional($._ie_hack)),
 
     float_value: ($) =>
       seq(
@@ -412,13 +426,26 @@ export default grammar({
           ),
         ),
         optional($.unit),
+        optional($._ie_hack),
       ),
 
-    unit: (_) => token.immediate(/[a-zA-Z%]+/),
+    // The `\9` and `\0` suffixes that only old Internet Explorer reads.
+    _ie_hack: (_) => token.immediate(/\\[09]\/?/),
 
-    grid_value: ($) => seq("[", sep1(",", $._value), "]"),
+    // A unit keeps the hack written after it: `1px\9` is a number, not a number and a word.
+    unit: (_) => token.immediate(/[a-zA-Z%]+(\\[09]\/?)?/),
 
-    call_expression: ($) => seq(alias($.identifier, $.function_name), $.arguments),
+    grid_value: ($) => seq("[", $._value, repeat(seq(optional(","), $._value)), "]"),
+
+    call_expression: ($) =>
+      seq(
+        choice(
+          alias($.identifier, $.function_name),
+          // `progid:DXImageTransform.Microsoft.gradient(…)`, the old Internet Explorer filter.
+          alias(token(prec(1, /progid:[a-zA-Z0-9.]+/)), $.function_name),
+        ),
+        $.arguments,
+      ),
 
     // `if(style(--x: y): 1px; else: 2px)`. The `(` is part of the token, so that `if` alone stays a name.
     if_expression: ($) => seq(alias(token(prec(1, /[iI][fF]\(/)), "if("), sep1(";", $.if_branch), optional(";"), ")"),

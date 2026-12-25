@@ -21,8 +21,11 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 
 These leave `ERROR` nodes:
 
-- Tailwind's space-separated at-rule preludes at the top level, such as `@theme default inline reference { }`.
-- A custom property whose value is a block, `--mixin: { }`.
+- A custom property whose value is not CSS values or a block, such as a JSON array or object. The value may be any
+  token sequence, which the grammar does not model: its nodes would differ from those of ordinary values.
+- Old Internet Explorer hacks that are invalid CSS: `!ie`, `@media \0screen`, and `expression()` holding JavaScript.
+- A stray `;` or `}` between rules. Browsers discard the rule that follows.
+- Preprocessor syntax such as `#{…}` or `$name`, which belongs to the SCSS grammar.
 
 ## Develop
 

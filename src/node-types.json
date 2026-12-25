@@ -252,6 +252,10 @@
         {
           "type": "unary_query",
           "named": true
+        },
+        {
+          "type": "url_expression",
+          "named": true
         }
       ]
     }
@@ -859,6 +863,10 @@
       "types": [
         {
           "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "block",
           "named": true
         },
         {
@@ -1556,6 +1564,25 @@
       "types": [
         {
           "type": "keyframe_block",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "keyframes_name",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "escape_sequence",
+          "named": true
+        },
+        {
+          "type": "string_content",
           "named": true
         }
       ]
@@ -2657,6 +2684,10 @@
           "named": true
         },
         {
+          "type": "call_expression",
+          "named": true
+        },
+        {
           "type": "feature_query",
           "named": true
         },
@@ -2905,10 +2936,6 @@
     "type": "js_comment",
     "named": true,
     "extra": true
-  },
-  {
-    "type": "keyframes_name",
-    "named": true
   },
   {
     "type": "keyword_query",

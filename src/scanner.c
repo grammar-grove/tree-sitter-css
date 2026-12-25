@@ -13,6 +13,14 @@ static inline void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
 
 static inline void skip(TSLexer *lexer) { lexer->advance(lexer, true); }
 
+// Whether the value after a declaration's `:` is itself a block, as in `--mixin: { a: b }`. No selector has `:{`.
+static bool starts_block(TSLexer *lexer) {
+    while (iswspace(lexer->lookahead)) {
+        advance(lexer);
+    }
+    return lexer->lookahead == '{';
+}
+
 // Whether a `{` comes before the next `;`, `}` or end of file. Those characters do not count inside a string, a comment
 // or an escape. A string ends at a newline, so an unclosed quote cannot swallow the rest of the file.
 static bool opens_block(TSLexer *lexer) {
@@ -96,7 +104,7 @@ bool tree_sitter_css_external_scanner_scan(void *payload, TSLexer *lexer, const 
             if (!valid_symbols[DECLARATION_COLON]) {
                 return true;
             }
-            return opens_block(lexer);
+            return !starts_block(lexer) && opens_block(lexer);
         }
     }
 
@@ -118,7 +126,7 @@ bool tree_sitter_css_external_scanner_scan(void *payload, TSLexer *lexer, const 
                 return true;
             }
             // A `{` indicates a pseudo class selector, a `;` or `}` indicates a property.
-            return opens_block(lexer);
+            return !starts_block(lexer) && opens_block(lexer);
         }
     }
 
