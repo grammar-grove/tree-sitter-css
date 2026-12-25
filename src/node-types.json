@@ -2661,10 +2661,6 @@
     "named": true
   },
   {
-    "type": "important",
-    "named": false
-  },
-  {
     "type": "important_value",
     "named": true
   },

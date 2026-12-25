@@ -282,7 +282,8 @@ export default grammar({
         ),
       ),
 
-    important: (_) => seq("!", "important"),
+    // `!important` is matched case-insensitively.
+    important: (_) => seq("!", token(prec(1, /[iI][mM][pP][oO][rR][tT][aA][nN][tT]/))),
 
     // Media queries
 

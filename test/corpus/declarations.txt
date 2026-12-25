@@ -576,3 +576,33 @@ color: red; margin: 0
   (declaration
     (property_name)
     (integer_value)))
+
+==============================
+Important in any case
+==============================
+
+a {
+  color: red !IMPORTANT;
+  color: red ! Important;
+  --x: 1 !important
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (tag_name))
+    (block
+      (declaration
+        (property_name)
+        (plain_value)
+        (important))
+      (declaration
+        (property_name)
+        (plain_value)
+        (important))
+      (declaration
+        (property_name)
+        (integer_value)
+        (important)))))
