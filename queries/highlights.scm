@@ -47,6 +47,7 @@
 "@namespace" @keyword
 "@supports" @keyword
 "@keyframes" @keyword
+"returns" @keyword
 (at_keyword) @keyword
 (to) @keyword
 (from) @keyword
