@@ -1880,6 +1880,10 @@
       "required": true,
       "types": [
         {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
           "type": "call_expression",
           "named": true
         },

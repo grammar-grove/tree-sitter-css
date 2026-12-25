@@ -350,3 +350,30 @@ Other at-statements
           (arguments
             (string_value
               (string_content))))))))
+
+==============================
+Media range with a ratio value
+==============================
+
+@media (aspect-ratio = 16/9) {}
+@media (1.5/1 < aspect-ratio) {}
+
+---
+
+(stylesheet
+  (media_statement
+    (range_query
+      (feature_name)
+      (range_operator)
+      (binary_expression
+        (integer_value)
+        (integer_value)))
+    (block))
+  (media_statement
+    (range_query
+      (binary_expression
+        (float_value)
+        (integer_value))
+      (range_operator)
+      (feature_name))
+    (block)))

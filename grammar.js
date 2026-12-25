@@ -311,7 +311,16 @@ export default grammar({
 
     // Not `_value`: a `plain_value` may hold a `:`, which would swallow the `name:` of a feature query.
     _range_operand: ($) =>
-      choice(alias($.identifier, $.feature_name), $.integer_value, $.float_value, $.call_expression),
+      choice(
+        alias($.identifier, $.feature_name),
+        $.integer_value,
+        $.float_value,
+        $.call_expression,
+        alias($._ratio, $.binary_expression),
+      ),
+
+    // A ratio such as `16/9`, only between two numbers so that `value / feature` stays an error.
+    _ratio: ($) => seq(choice($.integer_value, $.float_value), "/", choice($.integer_value, $.float_value)),
 
     range_operator: (_) => choice("<", "<=", ">", ">=", "="),
 
