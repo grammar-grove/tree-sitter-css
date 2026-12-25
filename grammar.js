@@ -106,6 +106,16 @@ export default grammar({
           choice(repeat1(alias($.identifier, $.keyword_query)), $.string_value),
           $.block,
         ),
+        // `@function --name(--a <type>: default) returns <type> { … }`
+        seq(
+          alias("@function", $.at_keyword),
+          alias($.identifier, $.function_name),
+          token.immediate("("),
+          sep(",", $.parameter),
+          ")",
+          optional(seq("returns", $._type_value)),
+          $.block,
+        ),
         seq($.at_keyword, sep(",", choice($._query, $.string_value)), choice(";", $.block)),
         seq(
           alias("@custom-variant", $.at_keyword),
@@ -113,6 +123,13 @@ export default grammar({
           choice(seq("(", $.selectors, ")", ";"), $.block),
         ),
       ),
+
+    // A parameter of a `@function`.
+    parameter: ($) =>
+      seq(alias($.identifier, $.plain_value), optional($._type_value), optional(seq(":", repeat1($._value)))),
+
+    // `<length>` or `type(<length> | <percentage>)`.
+    _type_value: ($) => choice(alias($._syntax_component, $.plain_value), $.call_expression),
 
     // Rule sets
 

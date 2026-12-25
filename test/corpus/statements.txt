@@ -377,3 +377,59 @@ Media range with a ratio value
       (range_operator)
       (feature_name))
     (block)))
+
+==============================
+Function rules
+==============================
+
+@function --negate(--value <number>) returns <number> {
+  result: calc(-1 * var(--value));
+}
+@function --gap(--size, --scale <number>: 2) { result: var(--size); }
+@function --none() { result: 0; }
+
+---
+
+(stylesheet
+  (at_rule
+    (at_keyword)
+    (function_name)
+    (parameter
+      (plain_value)
+      (plain_value))
+    (plain_value)
+    (block
+      (declaration
+        (property_name)
+        (call_expression
+          (function_name)
+          (arguments
+            (binary_expression
+              (integer_value)
+              (call_expression
+                (function_name)
+                (arguments
+                  (plain_value)))))))))
+  (at_rule
+    (at_keyword)
+    (function_name)
+    (parameter
+      (plain_value))
+    (parameter
+      (plain_value)
+      (plain_value)
+      (integer_value))
+    (block
+      (declaration
+        (property_name)
+        (call_expression
+          (function_name)
+          (arguments
+            (plain_value))))))
+  (at_rule
+    (at_keyword)
+    (function_name)
+    (block
+      (declaration
+        (property_name)
+        (integer_value)))))

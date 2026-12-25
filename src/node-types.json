@@ -194,11 +194,19 @@
           "named": true
         },
         {
+          "type": "call_expression",
+          "named": true
+        },
+        {
           "type": "class_name",
           "named": true
         },
         {
           "type": "feature_query",
+          "named": true
+        },
+        {
+          "type": "function_name",
           "named": true
         },
         {
@@ -210,7 +218,15 @@
           "named": true
         },
         {
+          "type": "parameter",
+          "named": true
+        },
+        {
           "type": "parenthesized_query",
+          "named": true
+        },
+        {
+          "type": "plain_value",
           "named": true
         },
         {
@@ -1560,6 +1576,61 @@
     }
   },
   {
+    "type": "parameter",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "color_value",
+          "named": true
+        },
+        {
+          "type": "float_value",
+          "named": true
+        },
+        {
+          "type": "grid_value",
+          "named": true
+        },
+        {
+          "type": "important",
+          "named": true
+        },
+        {
+          "type": "integer_value",
+          "named": true
+        },
+        {
+          "type": "parenthesized_value",
+          "named": true
+        },
+        {
+          "type": "plain_value",
+          "named": true
+        },
+        {
+          "type": "string_value",
+          "named": true
+        },
+        {
+          "type": "url_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "parenthesized_query",
     "named": true,
     "fields": {},
@@ -2712,6 +2783,10 @@
   {
     "type": "property_name",
     "named": true
+  },
+  {
+    "type": "returns",
+    "named": false
   },
   {
     "type": "s",
