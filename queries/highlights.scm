@@ -78,3 +78,4 @@
 (range_operator) @operator
 (attribute_flag) @keyword
 "url(" @function
+"if(" @function

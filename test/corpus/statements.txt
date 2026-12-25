@@ -433,3 +433,87 @@ Function rules
       (declaration
         (property_name)
         (integer_value)))))
+
+==============================
+If values
+==============================
+
+a {
+  width: if(style(--x: y): 1px; else: 2px);
+  color: if(media(max-width: 600px): red; supports(display: grid): blue;);
+  if: var(if);
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (tag_name))
+    (block
+      (declaration
+        (property_name)
+        (if_expression
+          (if_branch
+            (function_query
+              (function_name)
+              (feature_name)
+              (plain_value))
+            (integer_value
+              (unit)))
+          (if_branch
+            (keyword_query)
+            (integer_value
+              (unit)))))
+      (declaration
+        (property_name)
+        (if_expression
+          (if_branch
+            (function_query
+              (function_name)
+              (feature_name)
+              (integer_value
+                (unit)))
+            (plain_value))
+          (if_branch
+            (function_query
+              (function_name)
+              (feature_name)
+              (plain_value))
+            (plain_value))))
+      (declaration
+        (property_name)
+        (call_expression
+          (function_name)
+          (arguments
+            (plain_value)))))))
+
+==============================
+If with a bare media range
+==============================
+
+a { width: if(media(width >= 600px): 50%; else: 100%); }
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (tag_name))
+    (block
+      (declaration
+        (property_name)
+        (if_expression
+          (if_branch
+            (function_query
+              (function_name)
+              (feature_name)
+              (range_operator)
+              (integer_value
+                (unit)))
+            (integer_value
+              (unit)))
+          (if_branch
+            (keyword_query)
+            (integer_value
+              (unit))))))))

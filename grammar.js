@@ -377,6 +377,7 @@ export default grammar({
           $.binary_expression,
           $.parenthesized_value,
           $.call_expression,
+          $.if_expression,
           $.url_expression,
           $.important,
           alias($._syntax_component, $.plain_value),
@@ -418,6 +419,27 @@ export default grammar({
     grid_value: ($) => seq("[", sep1(",", $._value), "]"),
 
     call_expression: ($) => seq(alias($.identifier, $.function_name), $.arguments),
+
+    // `if(style(--x: y): 1px; else: 2px)`. The `(` is part of the token, so that `if` alone stays a name.
+    if_expression: ($) => seq(alias(token(prec(1, /[iI][fF]\(/)), "if("), sep1(";", $.if_branch), optional(";"), ")"),
+
+    // The `else` condition is an ordinary `keyword_query`.
+    if_branch: ($) =>
+      seq(choice($._query, alias($._if_test, $.function_query)), ":", repeat1($._value), optional($.important)),
+
+    // The `media()` and `supports()` tests, which only `if()` has.
+    _if_test: ($) =>
+      seq(
+        alias(choice("media", "supports"), $.function_name),
+        token.immediate("("),
+        choice(
+          $._query,
+          seq(alias($.identifier, $.feature_name), ":", repeat1($._value)),
+          // A range without its own parentheses: `media(width >= 600px)`.
+          seq($._range_operand, $.range_operator, $._range_operand),
+        ),
+        ")",
+      ),
 
     binary_expression: ($) => prec.left(seq($._value, choice("+", "-", "*", "/"), $._value)),
 
