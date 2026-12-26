@@ -21,9 +21,9 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 
 These leave `ERROR` nodes:
 
-- A custom property whose value is not CSS values or a block, such as a JSON array or object. The value may be any
+- A custom property whose value is not CSS values or a block, such as a JSON object or `a => b`. The value may be any
   token sequence, which the grammar does not model: its nodes would differ from those of ordinary values.
-- Old Internet Explorer hacks that are invalid CSS: `!ie`, `@media \0screen`, and `expression()` holding JavaScript.
+- Old Internet Explorer hacks that are invalid CSS: `!ie`, `@media \0screen`, and `expression()` holding JavaScript such as an assignment or a ternary.
 - A stray `;` or `}` between rules. Browsers discard the rule that follows.
 - Preprocessor syntax such as `#{…}` or `$name`, which belongs to the SCSS grammar.
 
